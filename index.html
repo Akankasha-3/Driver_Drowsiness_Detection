@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drive Drowsiness Detection</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- MediaPipe Face Mesh & Camera Utils -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Drive Drowsiness Detection</h1>
+    </header>
+
+    <main class="container">
+
+        <!-- Video Feed Section -->
+        <div class="video-container">
+            <video id="input_video" class="input_video" playsinline></video>
+            <canvas id="output_canvas" class="output_canvas"></canvas>
+            <div id="loading-spinner" class="spinner hidden">Loading AI Models...</div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button id="start-btn" class="btn primary-btn">Start Detection</button>
+            <button id="stop-btn" class="btn stop-btn" disabled>Stop Detection</button>
+        </div>
+
+        <!-- Status Dashboard -->
+        <div class="dashboard">
+            <div class="card status-card">
+                <h3>System Status</h3>
+                <div id="alert-level" class="status-indicator status-normal">NORMAL</div>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="card metric-card">
+                    <span class="metric-label">Eye State</span>
+                    <span id="eye-state" class="metric-value">--</span>
+                </div>
+                <div class="card metric-card">
+                    <span class="metric-label">EAR</span>
+                    <span id="ear-value" class="metric-value">0.00</span>
+                </div>
+                <div class="card metric-card">
+                    <span class="metric-label">Blinks/min</span>
+                    <span id="blink-rate" class="metric-value">0</span>
+                </div>
+
+                <div class="card metric-card">
+                    <span class="metric-label">Yawn Count</span>
+                    <span id="yawn-count" class="metric-value">0</span>
+                </div>
+                <div class="card metric-card">
+                    <span class="metric-label">MAR</span>
+                    <span id="mar-value" class="metric-value">0.00</span>
+                </div>
+                <div class="card metric-card">
+                    <span class="metric-label">Yawns/min</span>
+                    <span id="yawn-rate" class="metric-value">0</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="main.js"></script>
+</body>
+
+</html>
